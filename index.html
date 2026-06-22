@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#36c98f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wasteland Protocol">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>Wasteland Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" aria-label="Wasteland Protocol game world"></canvas>
+
+    <section id="menuScreen" class="screen active">
+      <div class="scanlines"></div>
+      <header class="brand">
+        <div class="eyebrow">TACTICAL SURVIVAL ROGUELITE</div>
+        <h1>WASTELAND<br><span>PROTOCOL</span></h1>
+        <p>Build your arsenal. Break the swarm. Outrun extinction.</p>
+      </header>
+      <div class="menu-actions">
+        <button id="playBtn" class="btn primary"><span>DEPLOY</span><small>START RUN</small></button>
+        <button id="armoryBtn" class="btn"><span>ARMORY</span><small>UNLOCKS & PROTOCOLS</small></button>
+        <button id="howBtn" class="btn"><span>FIELD GUIDE</span><small>CONTROLS & SYSTEMS</small></button>
+        <button id="settingsBtn" class="btn"><span>SETTINGS</span><small>LANGUAGE & DISPLAY</small></button>
+      </div>
+      <div class="quick-language"><button data-lang="en">EN</button><button data-lang="ar">ع</button></div>
+      <footer class="menu-footer"><span>BUILD 01.00</span><span id="metaCredits">0 DATA</span><span>LOCAL SAVE ONLINE</span></footer>
+    </section>
+
+    <section id="settingsScreen" class="screen panel-screen settings-screen">
+      <div class="panel-header"><button class="icon-btn back-btn">&#8592;</button><div><div class="eyebrow" data-t="settingsSub">LANGUAGE & DISPLAY</div><h2 data-t="settings">SETTINGS</h2></div></div>
+      <div class="settings-grid">
+        <article class="settings-card"><div class="setting-icon">Aa</div><h3 data-t="language">LANGUAGE</h3><p data-t="languageDesc">Choose the interface language. Your choice is saved automatically.</p><div class="segmented"><button data-lang="en">ENGLISH</button><button data-lang="ar">العربية</button></div></article>
+        <article class="settings-card"><div class="setting-icon">FX</div><h3 data-t="effects">VISUAL EFFECTS</h3><p data-t="effectsDesc">Adjust impact feedback without changing gameplay.</p><label class="toggle-row"><span data-t="screenShake">Screen shake</span><input id="shakeToggle" type="checkbox" checked><i></i></label><label class="toggle-row"><span data-t="particles">High-density particles</span><input id="particleToggle" type="checkbox" checked><i></i></label><div class="quality-setting"><b data-t="quality">GRAPHICS QUALITY</b><div class="segmented quality-options"><button data-quality="low" data-t="qualityLow">LOW</button><button data-quality="balanced" data-t="qualityBalanced">BALANCED</button><button data-quality="high" data-t="qualityHigh">HIGH</button></div></div></article>
+      </div>
+    </section>
+
+    <section id="characterScreen" class="screen panel-screen">
+      <div class="panel-header"><button class="icon-btn back-btn">&#8592;</button><div><div class="eyebrow">OPERATIVE DATABASE</div><h2>SELECT OPERATIVE</h2></div><div id="characterCount" class="counter"></div></div>
+      <div id="characterGrid" class="character-grid"></div>
+      <div id="characterDetail" class="character-detail"></div>
+    </section>
+
+    <section id="armoryScreen" class="screen panel-screen">
+      <div class="panel-header"><button class="icon-btn back-btn">&#8592;</button><div><div class="eyebrow">PERMANENT PROGRESSION</div><h2>THE ARMORY</h2></div><div id="armoryCredits" class="credit-chip"></div></div>
+      <div class="armory-layout"><div><h3>PROTOCOL UPGRADES</h3><div id="metaGrid" class="meta-grid"></div></div><div><h3>DISCOVERED WEAPONS</h3><div id="weaponCodex" class="codex-grid"></div></div></div>
+    </section>
+
+    <section id="guideScreen" class="screen panel-screen">
+      <div class="panel-header"><button class="icon-btn back-btn">&#8592;</button><div><div class="eyebrow">SURVIVAL HANDBOOK</div><h2>FIELD GUIDE</h2></div></div>
+      <div class="guide-grid">
+        <article><b>01</b><h3>MOVE & EVADE</h3><p>Use WASD or arrow keys. Press Space to dash through danger. The world extends far beyond the screen.</p></article>
+        <article><b>02</b><h3>AUTO-ENGAGE</h3><p>Your weapons fire automatically. Move the cursor to prioritize a direction or let targeting select the nearest threat.</p></article>
+        <article><b>03</b><h3>ADAPT</h3><p>Collect energy shards, level up, and combine stats. Every fifth wave deploys a sector boss.</p></article>
+        <article><b>04</b><h3>REARM</h3><p>Spend scrap between waves. Buy, sell, reroll, and lock offers. Matching weapons merge into higher tiers.</p></article>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-top"><div class="wave-block"><small>SECTOR WAVE</small><strong id="waveText">01</strong></div><div class="timer-block"><small>SWARM COLLAPSE IN</small><strong id="timerText">00:30</strong></div><div class="kills-block"><small>HOSTILES NEUTRALIZED</small><strong id="killsText">000</strong></div></div>
+      <div class="hud-bars"><div class="bar health"><div id="healthFill"></div><span id="healthText"></span></div><div class="bar xp"><div id="xpFill"></div><span id="xpText"></span></div></div>
+      <div id="weaponRack" class="weapon-rack"></div>
+      <div id="minimap" class="minimap"><canvas id="miniCanvas" width="150" height="150"></canvas><span>SECTOR SCAN</span></div>
+      <div class="dash-hint"><kbd>SPACE</kbd><span id="dashText">DASH READY</span></div>
+    </div>
+    <div id="mobileControls" class="mobile-controls hidden" aria-label="Mobile controls">
+      <div id="joystickZone" class="joystick-zone"><div class="joystick-ring"><div id="joystickKnob" class="joystick-knob"></div></div></div>
+      <button id="mobileDash" class="mobile-action dash-action"><span>&#10148;</span><small data-t="dash">DASH</small></button>
+      <button id="mobilePause" class="mobile-action pause-action" aria-label="Pause">II</button>
+    </div>
+
+    <section id="choiceModal" class="modal hidden"><div class="modal-card wide"><div class="eyebrow">NEURAL ADAPTATION</div><h2>LEVEL <span id="levelNumber"></span> REACHED</h2><p>Select one mutation. The swarm will wait.</p><div id="upgradeChoices" class="choice-grid"></div></div></section>
+
+    <section id="shopScreen" class="screen panel-screen shop-screen">
+      <div class="shop-header"><div><div class="eyebrow">MOBILE QUARTERMASTER</div><h2>RESUPPLY // WAVE <span id="shopWave"></span></h2></div><div class="shop-wallet"><small>AVAILABLE SCRAP</small><strong id="shopCoins"></strong></div><button id="nextWaveBtn" class="btn primary compact">CONTINUE DEPLOYMENT</button></div>
+      <div class="shop-layout"><div class="offers"><div class="section-title"><h3>MARKET OFFERS</h3><button id="rerollBtn" class="text-btn">REROLL <span id="rerollCost"></span></button></div><div id="shopOffers" class="offer-grid"></div></div><aside><h3>LOADOUT</h3><div id="shopLoadout" class="loadout-list"></div><div class="stat-sheet"><h3>COMBAT PROFILE</h3><div id="shopStats"></div></div></aside></div>
+    </section>
+
+    <section id="pauseModal" class="modal hidden"><div class="modal-card"><div class="eyebrow">SIMULATION SUSPENDED</div><h2>PAUSED</h2><button id="resumeBtn" class="btn primary">RESUME</button><button id="quitBtn" class="btn">ABANDON RUN</button></div></section>
+    <section id="gameOverScreen" class="screen gameover-screen"><div class="gameover-card"><div class="eyebrow" id="gameOverEyebrow">OPERATIVE SIGNAL LOST</div><h2 id="gameOverTitle">RUN TERMINATED</h2><div id="runSummary" class="run-summary"></div><div class="reward-box"><small>DATA RECOVERED</small><strong id="dataReward"></strong></div><button id="retryBtn" class="btn primary">REDEPLOY</button><button id="menuBtn" class="btn">RETURN TO COMMAND</button></div></section>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script type="module" src="src/game.js"></script>
+  <script>if('serviceWorker' in navigator&&!location.search.includes('nosw=1'))navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body>
+</html>

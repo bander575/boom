@@ -1,0 +1,13 @@
+{
+  "name": "Wasteland Protocol",
+  "short_name": "Wasteland",
+  "description": "A colorful top-down survival roguelite.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10251e",
+  "theme_color": "#36c98f",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
